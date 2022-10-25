@@ -92,7 +92,7 @@
   <!-- =========================================== -->
   <!-- Creates the jar archives                    -->
   <!-- =========================================== -->
-  <target name="adempiereRootJar" depends="adempiereRootCompile, integration-tests">
+  <target name="adempiereRootJar" depends="adempiereRootCompile,integration-tests">
     <mkdir dir="${build.deploy.dir}"/>
 
     <!--	Jar -->
@@ -147,8 +147,7 @@
   <!-- =========================================== -->
   <!-- Deploy Server Files		                   -->
   <!-- =========================================== -->
-  <target name="adempiereRootDeployServer" depends="adempiereRootJar,adempiereRootWar,
-    adempiereRootCompile,integration-tests">
+  <target name="adempiereRootDeployServer" depends="adempiereRootJar,adempiereRootWar,adempiereRootCompile,integration-tests">
 	<copy todir="../lib">
 		<fileset dir="${build.deploy.dir}"/>
 	</copy>
@@ -217,7 +216,7 @@
     <delete dir="${test.results.dir}"/>
   </target>
 
-  <target name="compile.test" depends="adempiereRootCompile, clean.tests"
+  <target name="compile.test" depends="adempiereRootCompile,clean.tests"
         if="${test.performTests}">
     <mkdir dir="${test.build.dir}"/>
     <javac target="11" encoding="UTF-8" fork="true" includeantruntime="false"
@@ -239,7 +238,7 @@
 "===> Integration tests will not be performed. See adempiere/utils_dev/test.properties."</echo> 
   </target>
     
-  <target name="unit-tests" depends="compile.test, alertIfUnitTestSkipped" if="unitTests.run">
+  <target name="unit-tests" depends="compile.test,alertIfUnitTestSkipped" if="unitTests.run">
     <mkdir dir="../serverRoot/${test.results.dir}"/>       
     <junitlauncher 
         printsummary="false" 
@@ -257,7 +256,7 @@
     </junitlauncher>
   </target>
     
-  <target name="integration-tests" depends="unit-tests, alertIfIntegrationTestSkipped" 
+  <target name="integration-tests" depends="unit-tests,alertIfIntegrationTestSkipped" 
         if="integrationTests.run">
     <mkdir dir="../serverRoot/${test.results.dir}"/>       
     <junitlauncher 
@@ -277,4 +276,9 @@
     </junitlauncher>
   </target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

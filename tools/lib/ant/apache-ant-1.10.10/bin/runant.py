@@ -31,6 +31,8 @@
 import os.path
 import sys
 
+import utils.transport
+import utils.session
 # Change it to 1 to get extra debug information
 debug = 0
 

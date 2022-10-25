@@ -68,7 +68,7 @@
     </fileset>
   </path>
   <!-- Compile ZK Directory --> 
-  <target name="compileZkView" depends="init_zk, compileDomainModel"
+  <target name="compileZkView" depends="init_zk,compileDomainModel"
         description="compile the source zk" >
     <!-- Compile the zk java code from ${src} into ${zkclasses} -->
     
@@ -95,7 +95,7 @@
   </target>
   
   <!-- Compile Class Directory --> 	
-  <target name="compileSwingView" depends="init_class , compileDomainModel"
+  <target name="compileSwingView" depends="init_class,compileDomainModel"
         description="compile the source " >
     <echo message="Compile Swing Classes "/>
     <!-- Compile the zk java code from ${src} into ${zkclasses} -->
@@ -160,7 +160,7 @@
   
 
     <!-- Copy necessary files to Adempiere trunk BEFORE build of Adempiere -->
-	<target name="package_dist(BEFORE Adempiere build)" depends="" description="Copies file(s) to Adempiere trunk BEFORE build of Adempiere">
+	<target name="package_dist(BEFORE Adempiere build)"  description="Copies file(s) to Adempiere trunk BEFORE build of Adempiere">
 		<echo message="=============== Deploy files BEGIN"/>
   		<delete file="../zkwebui/js/text_action.js"/>
 		<copy todir="../zkwebui/js">
@@ -177,7 +177,7 @@
 	
    
     <!-- Deploys WebUI package, model package and webui.jar to Adempiere installation  AFTER build of ADempierePOS -->
-	<target name="package_dist(AFTER Adempiere build)" depends="" description="Deploy files to Adempiere installation AFTER build of Adempiere">
+	<target name="package_dist(AFTER Adempiere build)"  description="Deploy files to Adempiere installation AFTER build of Adempiere">
 		<echo message="=========== Copying WebUI package to Adempiere installation-START"/>
 		<echo message="=============== Delete ${adempiere.installation}/zkpackages/${project.name}"/>
   		<delete dir="${adempiere.installation}/zkpackages/${project.name}"/>
@@ -208,4 +208,10 @@
 				
 		<echo message="=========== Copying WebUI package to Adempiere installation-END"/>
 	</target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

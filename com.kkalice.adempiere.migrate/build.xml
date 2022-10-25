@@ -138,7 +138,7 @@
 		</uptodate>
 	</target>
 
-	<target name="migrateDistribute" depends="migratePack, migrateDistInit" if="dist.dir.exists" unless="dist.uptodate">
+	<target name="migrateDistribute" depends="migratePack,migrateDistInit" if="dist.dir.exists" unless="dist.uptodate">
 		<copy file="${jar.dir}/${jar.name}.jar" tofile="${dist.dir}/${jar.name}.jar" overwrite="true" />
 	</target>
 
@@ -160,7 +160,7 @@
 	<!-- =========================================== -->
 	<!-- ALL                                         -->
 	<!-- =========================================== -->
-	<target name="migrateAll" depends="migrateDistribute, migrateApidoc, migrateUserdoc" />
+	<target name="migrateAll" depends="migrateDistribute,migrateApidoc,migrateUserdoc" />
 
 	<!-- =========================================== -->
 	<!-- Clean up                                    -->
@@ -178,4 +178,9 @@
 		<delete dir="userdoc" failonerror="false" />
 	</target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

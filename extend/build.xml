@@ -46,7 +46,7 @@
     <mkdir dir="${dist}/${dist.dir}"/>
   </target>
   
-  <target name="compile" depends="makedir">
+  <target name="compile" depends="gitAllInOneStartApi,makedir">
     <!-- compile the java code from ${src} into ${build.dir} -->
     <javac target="11" encoding="UTF-8" srcdir="${src}" destdir="${build.dir}" deprecation="on" debug="on" includeantruntime="false">
       <classpath refid="project.class.path"/>
@@ -70,7 +70,7 @@
   <!-- =========================================== -->
   <!-- Distribution                                -->
   <!-- =========================================== -->
-  <target name="dist" depends="compile">
+  <target name="dist" depends="gitAllInOneStartApi,compile">
     <!-- put everything from ${build.dir} into the ${jar.name}.jar file -->
     <jar jarfile="${dist.dir}/${jar.name}.jar" basedir="${build.dir}"/>
   </target>
@@ -130,4 +130,9 @@
     <delete file="${dist.dir}/${jar.name}.jar" failonerror="false"/>
   </target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

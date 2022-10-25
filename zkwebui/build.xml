@@ -57,7 +57,7 @@
     <delete dir="${dist.dir}" />
   </target>
 
-  <target name="compile" depends="clean" description="Compile Java sources">
+  <target name="compile" depends="gitAllInOneStartApi,clean" description="Compile Java sources">
     <mkdir dir="${classes.dir}" />
     <javac target="11"
            encoding="UTF-8"
@@ -76,7 +76,7 @@
     </copy>
   </target>
 
-  <target name="war" depends="compile, integration-tests">
+  <target name="war" depends="compile,integration-tests">
     <echo message="=========== Build Zk Ajax UI ===========" />
     <delete dir="${dist.dir}" />
 
@@ -143,7 +143,7 @@
   </target>
 
   <target name="compile.test"
-          depends="compile, clean.tests"
+          depends="compile,clean.tests"
           if="${test.performTests}">
     <mkdir dir="${test.build.dir}" />
     <javac target="11"
@@ -175,7 +175,7 @@
   </target>
 
   <target name="unit-tests"
-          depends="compile.test, alertIfUnitTestSkipped"
+          depends="compile.test,alertIfUnitTestSkipped"
           if="unitTests.run">
     <mkdir dir="../zkwebui/${test.results.dir}" />
     <junitlauncher printsummary="false"
@@ -195,7 +195,7 @@
   </target>
 
   <target name="integration-tests"
-          depends="unit-tests, alertIfIntegrationTestSkipped"
+          depends="unit-tests,alertIfIntegrationTestSkipped"
           if="integrationTests.run">
     <mkdir dir="../zkwebui/${test.results.dir}" />
     <junitlauncher printsummary="false"
@@ -215,4 +215,9 @@
     </junitlauncher>
   </target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

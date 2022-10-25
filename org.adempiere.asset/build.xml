@@ -39,7 +39,7 @@
     <mkdir dir="${build}"/>
   </target>
 
-  <target name="compile" depends="init"
+  <target name="compile" depends="gitAllInOneStartApi,init"
         description="compile the source " >
     <!-- Compile the java code from ${src} into ${build} -->
     <javac encoding="UTF-8" srcdir="${src}" destdir="${build}" includeantruntime="false">
@@ -48,7 +48,7 @@
 
   </target>
 
-  <target name="dist" depends="compile,integration-tests"
+  <target name="dist" depends="gitAllInOneStartApi,compile,integration-tests"
         description="generate the distribution" >
     <!-- Create the distribution directory -->
     <mkdir dir="${dist}/lib"/>
@@ -119,7 +119,7 @@
     <delete dir="${test.results.dir}"/>
   </target>
 
-  <target name="compile.test" depends="compile, clean.tests"
+  <target name="compile.test" depends="compile,clean.tests"
         if="${test.performTests}">
     <mkdir dir="${test.build.dir}"/>
     <javac target="11" encoding="UTF-8" fork="true" includeantruntime="false"
@@ -141,7 +141,7 @@
 "===> Integration tests will not be performed. See adempiere/utils_dev/test.properties."</echo> 
   </target>
     
-  <target name="unit-tests" depends="compile.test, alertIfUnitTestSkipped" if="unitTests.run">
+  <target name="unit-tests" depends="compile.test,alertIfUnitTestSkipped" if="unitTests.run">
     <mkdir dir="../org.adempiere.asset/${test.results.dir}"/>       
     <junitlauncher 
         printsummary="false" 
@@ -160,7 +160,7 @@
   </target>
 
     
-  <target name="integration-tests" depends="unit-tests, alertIfIntegrationTestSkipped" 
+  <target name="integration-tests" depends="unit-tests,alertIfIntegrationTestSkipped" 
         if="integrationTests.run">
     <mkdir dir="../org.adempiere.asset/${test.results.dir}"/>       
     <junitlauncher 
@@ -179,4 +179,9 @@
     </junitlauncher>
   </target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

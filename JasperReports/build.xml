@@ -53,7 +53,7 @@
   </target>
 
 
-  <target name="compile" depends="makedir">
+  <target name="compile" depends="gitAllInOneStartApi,makedir">
     <!-- compile the java code from ${src} into ${build.dir} -->
     <javac target="11" encoding="UTF-8" srcdir="${src}" destdir="${build.dir}" deprecation="on" debug="on" includeantruntime="false">
       <classpath>
@@ -99,7 +99,7 @@
   <!-- =========================================== -->
   <!-- Distribution                                -->
   <!-- =========================================== -->
-  <target name="dist" depends="compile" description="Create JasperReport.jar and JasperNeeded.jar">
+  <target name="dist" depends="gitAllInOneStartApi,compile" description="Create JasperReport.jar and JasperNeeded.jar">
     <!-- put everything from ${build.dir} into the ${jar.name}.jar file -->
     <jar jarfile="${dist.dir}/${jar.name}.jar"
 	  excludes="**/*.jbx"
@@ -240,4 +240,9 @@
 	  keystore="../keystore/myKeystore"/>  	
   </target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

@@ -48,7 +48,7 @@
     <mkdir dir="${build}"/>
   </target>
 
-  <target name="compile" depends="init"
+  <target name="compile" depends="gitAllInOneStartApi,init"
         description="compile the source " >
     <!-- Compile the java code from ${src} into ${build} -->
     <javac target="11" encoding="UTF-8" fork="true" srcdir="${src}:${srcSwing}" destdir="${build}" includeantruntime="false">
@@ -57,7 +57,7 @@
     </javac>
   </target> 	
 
-  <target name="dist" depends="compile"
+  <target name="dist" depends="gitAllInOneStartApi,compile"
         description="generate the distribution" >
     <!-- Create the distribution directory -->
     <mkdir dir="${dist}/lib"/>
@@ -109,4 +109,10 @@
     <delete dir="${build}"/>
     <delete dir="${dist}"/>
   </target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

@@ -128,7 +128,7 @@
 	</target>
 
 	<!-- rebuild Adempiere.jar and webui.war to include possible customization and patches -->
-	<target name="setupALib" depends="setupInit, backupAdempiereOriginal">
+	<target name="setupALib" depends="setupInit,backupAdempiereOriginal">
 		<delete file="lib/packages.jar" failonerror="false"/>
 		<jar jarfile="lib/packages.jar" duplicate="preserve">
 			<!-- 2pack packages -->
@@ -196,7 +196,7 @@
 	</target>
 
 	<!-- rebuild Adempiere.jar and webui.war to include possible customization and patches -->
-	<target name="setupWLib" depends="setupInit, backupWebuiOriginal">
+	<target name="setupWLib" depends="setupInit,backupWebuiOriginal">
 		<delete file="lib/zkpackages.jar" failonerror="false"/>
 		<jar jarfile="lib/zkpackages.jar" duplicate="preserve">
 			<!-- 2pack zkpackages -->
@@ -338,7 +338,7 @@
 	<!-- ==================================================== -->
 	<!-- Setup Lib                                            -->
 	<!-- ==================================================== -->
-	<target name="setupLib" depends="setupInit, setupWin, setupNonWin, setupCLib, setupSLib, setupALib, setupWLib, signOtherJars"
+	<target name="setupLib" depends="setupInit,setupWin,setupNonWin,setupCLib,setupSLib,setupALib,setupWLib,signOtherJars"
 		description="Setup Adempiere Lib directory">
 
 		<!--	Filter files Overwrite			-->
@@ -369,7 +369,7 @@
 	</target>
 
 	<!-- Update application library -->
-	<target name="updateLib" depends="setupInit, setupWin, setupNonWin, setupALib, setupWLib, signOtherJars">
+	<target name="updateLib" depends="setupInit,setupWin,setupNonWin,setupALib,setupWLib,signOtherJars">
 		<!--	Create Client Zip		-->
 		<zip zipfile="${basedir}/lib/AdempiereClient.zip">
 			<zipfileset dir="." prefix="Adempiere"
@@ -455,7 +455,7 @@
     <!-- ==================================================== -->
 	<!-- Setup Glassfish (Sun Application Server)             -->
 	<!-- ==================================================== -->
-	<target name="setupGlassfish" depends="setupLib, setupEAR" if="isAppsGlassfish"
+	<target name="setupGlassfish" depends="setupLib,setupEAR" if="isAppsGlassfish"
 		description="Setup Glassfish Application Server">
 		<copy file="${basedir}/lib/adempiere.ear" tofile="${basedir}/glassfish/adempiere.ear"/>
 		<copy file="${basedir}/lib/Adempiere.jar" tofile="${basedir}/glassfish/Adempiere.jar"/>
@@ -503,7 +503,7 @@
 	<!-- ==================================================== -->
 	<!-- Deploy J2EE Server                                   -->
 	<!-- ==================================================== -->
-	<target name="setupDeploy" depends="setupJBoss, setupGlassfish"
+	<target name="setupDeploy" depends="setupJBoss,setupGlassfish"
 		description="Deploy Adempiere Application Server">
 		<echo message="AppsDeployment= ${ADEMPIERE_APPS_DEPLOY}" />
 	</target>
@@ -548,7 +548,7 @@
 	<!-- ==================================================== -->
 	<!-- Test - Setup                                         -->
 	<!-- ==================================================== -->
-	<target name="testsystemSetup" depends="testsystemCopy, testsystemImport"
+	<target name="testsystemSetup" depends="testsystemCopy,testsystemImport"
 		description="Set up Test System">
 
 	</target>
@@ -608,4 +608,9 @@
 
 	</target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

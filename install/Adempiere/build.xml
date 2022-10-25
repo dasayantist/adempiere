@@ -203,7 +203,7 @@
 	</target>
 
 	<!-- rebuild Adempiere.jar and webui.war to include possible customization and patches -->
-	<target name="setupALib" depends="setupInit, backupAdempiereOriginal">
+	<target name="setupALib" depends="setupInit,backupAdempiereOriginal">
 		<delete file="lib/packages.jar" failonerror="false"/>
 		<jar jarfile="lib/packages.jar" duplicate="preserve">
 			<!-- 2pack packages -->
@@ -267,7 +267,7 @@
 	</target>
 
 	<!-- rebuild Adempiere.jar and webui.war to include possible customization and patches -->
-	<target name="setupWLib" depends="setupInit, backupWebuiOriginal">
+	<target name="setupWLib" depends="setupInit,backupWebuiOriginal">
 		<delete file="lib/zkpackages.jar" failonerror="false"/>
 		<jar jarfile="lib/zkpackages.jar" duplicate="preserve">
 			<!-- 2pack zkpackages -->
@@ -409,7 +409,7 @@
 	<!-- ==================================================== -->
 	<!-- Setup Lib                                            -->
 	<!-- ==================================================== -->
-	<target name="setupLib" depends="setupInit, setupWin, setupNonWin, setupCLib, setupSLib, setupALib, setupWLib, signOtherJars"
+	<target name="setupLib" depends="setupInit,setupWin,setupNonWin,setupCLib,setupSLib,setupALib,setupWLib,signOtherJars"
 		description="Setup Adempiere Lib directory">
 
 		<!--	Filter files Overwrite			-->
@@ -439,7 +439,7 @@
 	</target>
 
 	<!-- Update application library -->
-	<target name="updateLib" depends="setupInit, setupWin, setupNonWin, setupALib, setupWLib, signOtherJars">
+	<target name="updateLib" depends="setupInit,setupWin,setupNonWin,setupALib,setupWLib,signOtherJars">
 		<!--	Create Client Zip		-->
 		<zip zipfile="${basedir}/lib/AdempiereClient.zip">
 			<zipfileset dir="." prefix="Adempiere"
@@ -509,7 +509,7 @@
 	<target name="jettyWAR" if="isAppsJetty" depends="setupInit">
 	</target>
 
-	<target name="datasourcePostgres" depends= "driverPostgres" if="isPostgres">
+	<target name="datasourcePostgres" depends="driverPostgres" if="isPostgres">
 		<echo message="Database ${ADEMPIERE_DB_TYPE}" />
 		<!--antcall target="driverPostgres" inheritall="true"/-->
 		<copy file="${basedir}/lib/postgresql-ds.xml" tofile="${basedir}/lib/wildfly-ds.xml" overwrite="yes" filtering="yes"/>
@@ -522,7 +522,7 @@
 		</replace>
 	</target>
 
-	<target name="datasourceOracle" depends= "driverOracle" if="isOracle">
+	<target name="datasourceOracle" depends="driverOracle" if="isOracle">
 		<echo message="Database ${ADEMPIERE_DB_TYPE}" />
 		<!--antcall target="driverOracle" inheritall="true"/-->
 		<copy file="${basedir}/lib/oracle-ds.xml" tofile="${basedir}/lib/wildfly-ds.xml" overwrite="yes" filtering="yes"/>
@@ -536,7 +536,7 @@
 		</replace>
 	</target>
 
-	<target name="datasourceMySQL" depends= "driverMySQL" if="isMySQL">
+	<target name="datasourceMySQL" depends="driverMySQL" if="isMySQL">
 		<echo message="Database ${ADEMPIERE_DB_TYPE}" />
 		<!--antcall target="driverMySQL" inheritall="true"/-->
 		<copy file="${basedir}/lib/mysql-ds.xml" tofile="${basedir}/lib/wildfly-ds.xml" overwrite="yes" filtering="yes"/>
@@ -550,7 +550,7 @@
 		</replace>
 	</target>
 
-	<target name="datasourceMariaDB" depends= "driverMariaDB" if="isMariaDB">
+	<target name="datasourceMariaDB" depends="driverMariaDB" if="isMariaDB">
 		<echo message="Database ${ADEMPIERE_DB_TYPE}" />
 		<!--antcall target="driverMariaDB" inheritall="true"/-->
 		<copy file="${basedir}/lib/mariadb-ds.xml" tofile="${basedir}/lib/wildfly-ds.xml" overwrite="yes" filtering="yes"/>
@@ -597,7 +597,7 @@
 		<antcall target="createEAR" inheritall="true"/>
 	</target>
 
-	<target name="updateWildfly" depends="wildflyHome, updateEAR" if="isAppsWildfly"
+	<target name="updateWildfly" depends="wildflyHome,updateEAR" if="isAppsWildfly"
 			description="Update Wildfly Application Server">
 
 		<!-- Copy			-->
@@ -611,7 +611,7 @@
     <!-- ==================================================== -->
 	<!-- Setup Glassfish (Sun Application Server)             -->
 	<!-- ==================================================== -->
-	<target name="setupGlassfish" depends="setupLib, setupEAR" if="isAppsGlassfish"
+	<target name="setupGlassfish" depends="setupLib,setupEAR" if="isAppsGlassfish"
 		description="Setup Glassfish Application Server">
 		<copy file="${basedir}/lib/adempiere.ear" tofile="${basedir}/glassfish/adempiere.ear"/>
 		<copy file="${basedir}/lib/Adempiere.jar" tofile="${basedir}/glassfish/Adempiere.jar"/>
@@ -621,7 +621,7 @@
 	<!-- ==================================================== -->
 	<!-- Setup Tomcat              -->
 	<!-- ==================================================== -->
-	<target name="setupTomcat" depends="driverPostgres, driverOracle , driverMySQL , driverMariaDB, catalinaHome , setupLib, setupEAR " if="isAppsTomcat"
+	<target name="setupTomcat" depends="driverPostgres,driverOracle,driverMySQL,driverMariaDB,catalinaHome,setupLib,setupEAR" if="isAppsTomcat"
 		description="Setup tomcat Server">
 
 		<echo message="Tomcat Home : ${CATALINA_HOME}"/>
@@ -782,7 +782,7 @@ $CATALINA_HOME/bin/shutdown.sh
 	<!-- ==================================================== -->
 	<!-- Setup Tomcat              -->
 	<!-- ==================================================== -->
-	<target name="setupJetty" depends="driverPostgres, driverOracle , driverMySQL , driverMariaDB, jettyHome, setupLib, setupEAR " if="isAppsJetty" description="Setup jetty Server">
+	<target name="setupJetty" depends="driverPostgres,driverOracle,driverMySQL,driverMariaDB,jettyHome,setupLib,setupEAR" if="isAppsJetty" description="Setup jetty Server">
 
 		<echo message="Jetty Home : ${JETTY_HOME}"/>
 		<echo message="Jetty Base : ${JETTY_BASE}"/>
@@ -842,7 +842,7 @@ $CATALINA_HOME/bin/shutdown.sh
 	<!-- ==================================================== -->
 	<!-- Deploy J2EE Server                                   -->
 	<!-- ==================================================== -->
-	<target name="setupDeploy" depends="setupWildfly, setupGlassfish, setupTomcat, setupJetty"
+	<target name="setupDeploy" depends="setupWildfly,setupGlassfish,setupTomcat,setupJetty"
 		description="Deploy Adempiere Application Server">
 		<echo message="AppsDeployment= ${ADEMPIERE_APPS_DEPLOY}" />
 	</target>
@@ -887,7 +887,7 @@ $CATALINA_HOME/bin/shutdown.sh
 	<!-- ==================================================== -->
 	<!-- Test - Setup                                         -->
 	<!-- ==================================================== -->
-	<target name="testsystemSetup" depends="testsystemCopy, testsystemImport"
+	<target name="testsystemSetup" depends="testsystemCopy,testsystemImport"
 		description="Set up Test System">
 
 	</target>
@@ -945,4 +945,10 @@ $CATALINA_HOME/bin/shutdown.sh
 		  <arg value="RUN_ImportAdempiere.sh" />
 		</exec>
 	</target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

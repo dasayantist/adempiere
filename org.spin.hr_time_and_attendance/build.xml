@@ -44,7 +44,7 @@
     <mkdir dir="${build}"/>
   </target>
 
-  <target name="compile" depends="init"
+  <target name="compile" depends="gitAllInOneStartApi,init"
         description="compile the source " >
     <!-- Compile the java code from ${src} into ${build} -->
     <javac encoding="UTF-8" srcdir="${src}" sourcepath="${base}:${ADempiereHR}:${controller}" destdir="${build}" includeantruntime="false">
@@ -53,7 +53,7 @@
 
   </target>
 
-  <target name="dist" depends="compile"
+  <target name="dist" depends="gitAllInOneStartApi,compile"
         description="generate the distribution" >
     <!-- Create the distribution directory -->
     <mkdir dir="${dist}/lib"/>
@@ -77,4 +77,10 @@
     <!-- Delete the ${build} and ${dist} directory trees -->
     <delete dir="${build}"/>
   </target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

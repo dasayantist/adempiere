@@ -73,5 +73,9 @@
 	    <delete file="${dist.dir}/sqlj.jar" failonerror="false"/>
 	</target>
 
-
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

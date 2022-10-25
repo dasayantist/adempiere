@@ -26,7 +26,7 @@
     <pathelement location="../tools/lib/javax.servlet-api-4.0.1.jar" />
   </path>
 
-  <target name="compile">
+  <target name="compile" depends="gitAllInOneStartApi">
   	<echo>------ Compiling webApp</echo>
   	<mkdir dir="${build.dir}"/>
     <javac target="11" encoding="UTF-8" srcdir="${src}" destdir="${build.dir}" deprecation="on" debug="on" includeantruntime="false">
@@ -54,8 +54,13 @@
     <delete file="webEJB-client.jar" failonerror="false"/>  	
   </target>
 	
-  <target name="main"  depends="compile, packaging, deploy-interface" description="initialization target">
+  <target name="main"  depends="compile,packaging,deploy-interface" description="initialization target">
  	
   </target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

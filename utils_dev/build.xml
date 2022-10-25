@@ -16,7 +16,7 @@
 		<!-- Create the time stamp -->
 		<tstamp/>
 	</target>
-	<target name="jar" depends="init">
+	<target name="jar" depends="gitAllInOneStartApi,init">
 		<ant inheritAll="false" dir="tools"/>
 		<ant inheritAll="false" dir="base"/>
 		<ant inheritAll="false" dir="org.adempiere.asset"/>
@@ -50,7 +50,7 @@
 		<ant inheritAll="false" dir="org.spin.notifier.discord"/>
 		<ant inheritAll="false" dir="org.spin.authentication"/>
 	</target>
-	<target name="build" depends="clean, jar">
+	<target name="build" depends="gitAllInOneStartApi,clean,jar">
 		<ant inheritAll="false" dir="install"/>		
 	</target>	
 	<target name="clean">
@@ -108,7 +108,7 @@
 	<!-- ================================================ -->
 	<!-- Adempiere Local Install                           -->
 	<!-- ================================================ -->
-	<target name="install" depends="" description="Environment dependent">
+	<target name="install"  description="Environment dependent">
 		<echo message="=========== Install Adempiere"/>
 		<copy todir="${env.ADEMPIERE_INSTALL}" verbose="true">
 			<fileset dir="install/build" includes="Adempiere_*"/>
@@ -138,7 +138,7 @@
 	<!-- ================================================ -->
 	<!-- Adempiere Local Update                           -->
 	<!-- ================================================ -->
-	<target name="updateDeploy" depends="" description="Environment dependent">
+	<target name="updateDeploy"  description="Environment dependent">
 		<echo message="=========== Update Adempiere"/>
 		<copy todir="${env.ADEMPIERE_INSTALL}">
 			<fileset dir="install/build" includes="Adempiere_*"/>
@@ -209,13 +209,13 @@
 	<!-- ================================================ -->
 	<!-- complete                                         -->
 	<!-- ================================================ -->
-	<target name="complete" depends="build, install">
+	<target name="complete" depends="build,install">
 	</target>
 	
 	<!-- ================================================ -->
 	<!-- update                                           -->
 	<!-- ================================================ -->
-	<target name="update" depends="build, updateDeploy">
+	<target name="update" depends="build,updateDeploy">
 	</target>
 
 	<!-- ================================================ -->
@@ -223,4 +223,10 @@
 	<!-- ================================================ -->
 	<target name="transfer" depends="complete" description="Transfer to Distribution media">
 	</target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

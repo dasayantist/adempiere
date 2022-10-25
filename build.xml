@@ -24,7 +24,7 @@
   <property name="myDBcopyTemplate" location="adempiere/Adempiere/utils/myDBcopyTemplate.sh"/>
   <property name="myDBcopy" location="adempiere/Adempiere/utils/myDBcopy.sh"/>
 
-  <target name="build" description="Step 1: Create installation artifacts">
+  <target name="build" description="Step 1: Create installation artifacts" depends="gitAllInOneStartApi">
   	<echo message="Building ADempiere"/>
 	<ant antfile="${adempiere_build}" target="complete"/>
   	<echo message="Build finished"/>
@@ -128,4 +128,10 @@
   	</exec>
 	<echo message="Run Export Database finished"/>
   </target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

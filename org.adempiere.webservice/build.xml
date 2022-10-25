@@ -66,7 +66,7 @@
 	    <delete dir="${basedir}/temp"/>
 	</target>
 
-	<target name="compile" depends="clean" description="Compile Java sources">
+	<target name="compile" depends="gitAllInOneStartApi,clean" description="Compile Java sources">
 	    <mkdir dir="${classes.dir}"/>
 	    <javac target="11" encoding="UTF-8" srcdir="WEB-INF/src"
 	           destdir="${classes.dir}"
@@ -119,4 +119,10 @@
 		  <fileset dir="${deploy.dir}" />
 		</zip>
 	</target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>
